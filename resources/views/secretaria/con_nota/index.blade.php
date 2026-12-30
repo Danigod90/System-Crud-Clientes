@@ -85,6 +85,7 @@
     <option value="char" {{ request('asunto') == 'char' ? 'selected' : '' }}>Char — Charla</option>
     <option value="log" {{ request('asunto') == 'log' ? 'selected' : '' }}>Log — Logística</option>
     <option value="tec" {{ request('asunto') == 'tec' ? 'selected' : '' }}>Tec — Técnica</option>
+    <option value="tec_log" {{ request('asunto') == 'tec_log' ? 'selected' : '' }}>Tec / Log — Técnica o Logística</option>
     <option value="char_realizada" {{ request('asunto') == 'char_realizada' ? 'selected' : '' }}>Char — Realizada</option>
     <option value="char_pendiente" {{ request('asunto') == 'char_pendiente' ? 'selected' : '' }}>Char — Pendiente</option>
     <option value="char_suspendida" {{ request('asunto') == 'char_suspendida' ? 'selected' : '' }}>Char — Suspendida</option>

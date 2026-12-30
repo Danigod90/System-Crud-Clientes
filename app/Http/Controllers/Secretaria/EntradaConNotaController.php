@@ -132,6 +132,8 @@ class EntradaConNotaController extends Controller
                 $q->where('asunto_log', true);
             } elseif ($asunto === 'tec') {
                 $q->where('asunto_tec', true);
+            } elseif ($asunto === 'tec_log') {
+                $q->where(fn($s) => $s->where('asunto_tec', true)->orWhere('asunto_log', true));
             } elseif ($asunto === 'tec_pendiente') {
                 $q->where('asunto_tec', true)
                   ->where(fn($q) => $q
@@ -515,6 +517,7 @@ public function exportPdf(Request $request)
             } elseif ($asunto === 'char') { $q->where('asunto_char', true); }
             elseif ($asunto === 'log')    { $q->where('asunto_log', true); }
             elseif ($asunto === 'tec')    { $q->where('asunto_tec', true); }
+            elseif ($asunto === 'tec_log') { $q->where(fn($s) => $s->where('asunto_tec', true)->orWhere('asunto_log', true)); }
             elseif ($asunto === 'obs')    { $q->where('asunto_obs', true); }
             elseif ($asunto === 'inf')    { $q->where('asunto_inf', true); }
             elseif ($asunto === 'suspendida') { $q->where('eleccion_suspendida', 1); }
@@ -540,7 +543,7 @@ public function exportPdf(Request $request)
     $filtros = [];
     if ($request->organizacion) $filtros[] = 'Org: ' . $request->organizacion;
     if ($request->asesor)       $filtros[] = 'Asesor: ' . $request->asesor;
-    if ($request->asunto)       $filtros[] = 'Asunto: ' . strtoupper($request->asunto);
+    if ($request->asunto)       $filtros[] = 'Asunto: ' . ($request->asunto === 'tec_log' ? 'TÉCNICA / LOGÍSTICA' : strtoupper($request->asunto));
     if ($request->mes_ingreso) {
     $meses = ['01'=>'Enero','02'=>'Febrero','03'=>'Marzo','04'=>'Abril','05'=>'Mayo','06'=>'Junio','07'=>'Julio','08'=>'Agosto','09'=>'Septiembre','10'=>'Octubre','11'=>'Noviembre','12'=>'Diciembre'];
     $partes = explode('-', $request->mes_ingreso);
